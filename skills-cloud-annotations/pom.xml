@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cloud.skills</groupId>
+        <artifactId>skills-cloud</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>skills-cloud-annotations</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Skills Cloud Annotations</name>
+    <description>注解支持 - @Skill、@SkillTool、@RequireRole 等注解定义</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>cloud.skills</groupId>
+            <artifactId>skills-cloud-api</artifactId>
+        </dependency>
+    </dependencies>
+</project>

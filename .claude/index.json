@@ -1,0 +1,241 @@
+{
+  "timestamp": "2026-01-30T13:12:31+08:00",
+  "version": "1.0.0",
+  "project": {
+    "name": "skills-cloud",
+    "description": "分布式 AI Skills 框架 - 基于 MCP 协议的智能体微服务网络",
+    "language": "Java",
+    "framework": "Maven, Solon",
+    "jdkVersion": "17+"
+  },
+  "modules": [
+    {
+      "path": "skills-cloud-api",
+      "name": "Skills Cloud API",
+      "description": "核心 API 接口定义 - Skill、Prompt、Context 等基础抽象",
+      "entryPoints": [
+        "cloud.skills.api.Skill",
+        "cloud.skills.api.Tool",
+        "cloud.skills.api.Prompt",
+        "cloud.skill.api.SkillExecutor"
+      ],
+      "interfaces": [
+        "Skill - AI 技能的基础抽象",
+        "Tool - 可被 AI 调用的执行单元",
+        "SkillExecutor - Skill 执行器接口"
+      ],
+      "keyClasses": [
+        "Prompt - 封装 AI 对话上下文",
+        "ToolException - 工具异常",
+        "SkillExecutionException - 执行异常"
+      ],
+      "tests": ["PromptTest"],
+      "coverage": {
+        "hasTests": true,
+        "testedClasses": ["Prompt"]
+      }
+    },
+    {
+      "path": "skills-cloud-annotations",
+      "name": "Skills Cloud Annotations",
+      "description": "注解支持 - @Skill、@SkillTool、@RequireRole 等注解定义",
+      "entryPoints": [
+        "cloud.skills.annotation.Skill",
+        "cloud.skills.annotation.SkillTool",
+        "cloud.skills.annotation.RequireRole"
+      ],
+      "interfaces": [],
+      "keyClasses": [
+        "@Skill - 标记一个类为 Skill",
+        "@SkillTool - 标记方法为 Tool",
+        "@RequireRole - 声明式权限控制",
+        "@TenantIsolated - 租户隔离",
+        "@Traced - 分布式追踪",
+        "@PathVariable - 参数绑定",
+        "@Context - 上下文注入"
+      ],
+      "tests": [],
+      "coverage": {
+        "hasTests": false,
+        "testedClasses": []
+      },
+      "gaps": ["注解处理器单元测试缺失"]
+    },
+    {
+      "path": "skills-cloud-core",
+      "name": "Skills Cloud Core",
+      "description": "核心实现 - LocalSkill、SkillRegistry、SkillExecutor 等",
+      "entryPoints": [
+        "cloud.skills.core.LocalSkillExecutor",
+        "cloud.skills.core.SkillRegistry",
+        "cloud.skills.core.skill.AnnotatedSkill"
+      ],
+      "interfaces": [
+        "LocalSkillExecutor implements SkillExecutor"
+      ],
+      "keyClasses": [
+        "LocalSkillExecutor - 本地 Skill 执行器",
+        "SkillRegistry - Skill 注册表管理",
+        "AnnotatedSkill - 注解式 Skill 包装器",
+        "AnnotatedSkill.ToolWrapper - 工具包装器"
+      ],
+      "tests": [
+        "LocalSkillExecutorTest",
+        "AnnotatedSkillTest"
+      ],
+      "coverage": {
+        "hasTests": true,
+        "testedClasses": ["LocalSkillExecutor", "AnnotatedSkill"]
+      }
+    },
+    {
+      "path": "skills-cloud-mcp",
+      "name": "Skills Cloud MCP",
+      "description": "MCP 协议层 - McpSkillClient、McpSkillServer、Transport 实现",
+      "entryPoints": [
+        "cloud.skills.mcp.client.McpSkillClient",
+        "cloud.skills.mcp.server.McpSkillServer",
+        "cloud.skills.mcp.transport.McpTransport"
+      ],
+      "interfaces": [
+        "McpSkillClient implements Skill",
+        "McpSkillServer implements Skill",
+        "McpTransport - 传输层抽象接口"
+      ],
+      "keyClasses": [
+        "McpSkillClient - 远程 Skill 的本地代理",
+        "McpSkillServer - MCP Skill 服务端基类",
+        "HttpMcpTransport - HTTP 传输实现",
+        "McpMessage - MCP 消息定义",
+        "McpMethod - MCP 方法常量",
+        "McpTool - MCP 工具模型"
+      ],
+      "tests": [],
+      "coverage": {
+        "hasTests": false,
+        "testedClasses": []
+      },
+      "gaps": [
+        "MCP 协议层单元测试缺失",
+        "传输层测试缺失",
+        "WebSocket 和 STDIO 传输实现待完成"
+      ]
+    },
+    {
+      "path": "skills-cloud-enterprise",
+      "name": "Skills Cloud Enterprise",
+      "description": "企业级特性 - 多租户、安全、可观测性、服务发现",
+      "entryPoints": [
+        "cloud.skills.enterprise.context.TenantContext",
+        "cloud.skills.enterprise.context.UserContext",
+        "cloud.skills.enterprise.filter.SecurityFilter"
+      ],
+      "interfaces": [],
+      "keyClasses": [
+        "TenantContext - 租户上下文",
+        "UserContext - 用户上下文",
+        "SecurityFilter - 安全过滤器",
+        "Metrics - 指标收集",
+        "Tracing - 分布式追踪"
+      ],
+      "tests": [],
+      "coverage": {
+        "hasTests": false,
+        "testedClasses": []
+      },
+      "gaps": [
+        "企业特性单元测试缺失",
+        "集成测试缺失"
+      ]
+    },
+    {
+      "path": "skills-cloud-samples",
+      "name": "Skills Cloud Samples",
+      "description": "示例应用 - 订单管理 Skill 演示",
+      "entryPoints": [
+        "cloud.skills.samples.SamplesApplication",
+        "cloud.skills.samples.demo.LocalSkillDemo",
+        "cloud.skills.samples.demo.RemoteSkillDemo"
+      ],
+      "interfaces": [],
+      "keyClasses": [
+        "SamplesApplication - 应用主入口",
+        "OrderSkill - 订单 Skill 示例",
+        "OrderSkillServer - 订单 Skill 服务端",
+        "LocalSkillDemo - 本地 Skill 演示",
+        "RemoteSkillDemo - 远程 MCP Skill 演示"
+      ],
+      "tests": [],
+      "coverage": {
+        "hasTests": false,
+        "testedClasses": []
+      }
+    }
+  ],
+  "statistics": {
+    "totalFiles": 49,
+    "scannedFiles": 49,
+    "coveragePercent": 100,
+    "languageBreakdown": {
+      "Java": 42,
+      "XML (POM)": 7,
+      "Markdown": 1
+    },
+    "testFiles": 3,
+    "modules": 6
+  },
+  "ignored": {
+    "patterns": [
+      "node_modules/**",
+      ".git/**",
+      ".github/**",
+      "dist/**",
+      "build/**",
+      ".next/**",
+      "__pycache__/**",
+      "*.lock",
+      "*.log",
+      "*.bin",
+      "*.pdf",
+      "*.png",
+      "*.jpg",
+      "*.jpeg",
+      "*.gif",
+      "*.mp4",
+      "*.zip",
+      "*.tar",
+      "*.gz",
+      ".idea/**"
+    ],
+    "summary": {
+      "totalIgnored": 9,
+      "reasons": {
+        ".idea/**": "IDE 配置目录"
+      }
+    }
+  },
+  "gaps": [
+    "skills-cloud-mcp: MCP 协议层单元测试缺失",
+    "skills-cloud-mcp: WebSocket 和 STDIO 传输实现待完成",
+    "skills-cloud-enterprise: 企业特性单元测试缺失",
+    "skills-cloud-annotations: 注解处理器单元测试缺失"
+  ],
+  "truncated": false,
+  "nextSteps": [
+    "补充 skills-cloud-mcp 模块的单元测试",
+    "完成 WebSocket 和 STDIO 传输实现",
+    "添加 skills-cloud-enterprise 模块的集成测试",
+    "补充 skills-cloud-annotations 模块的注解处理器测试"
+  ],
+  "documentation": {
+    "root": "CLAUDE.md",
+    "modules": [
+      "skills-cloud-api/CLAUDE.md",
+      "skills-cloud-annotations/CLAUDE.md",
+      "skills-cloud-core/CLAUDE.md",
+      "skills-cloud-mcp/CLAUDE.md",
+      "skills-cloud-enterprise/CLAUDE.md",
+      "skills-cloud-samples/CLAUDE.md"
+    ]
+  }
+}
